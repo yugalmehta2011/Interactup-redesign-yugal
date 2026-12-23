@@ -48,16 +48,17 @@ export const GlowCard: React.FC<GlowCardProps> = ({
   }, []);
 
   const { base, spread } = glowColorMap[glowColor];
-  const inlineStyles: React.CSSProperties & Record<string, string | number> = {
+    const inlineStyles: React.CSSProperties & Record<`--${string}`, string | number> = {
     "--base": base,
     "--spread": spread,
     "--radius": 22,
     "--border-size": "2px",
     "--spotlight-size": "220px",
     "--hue": `calc(${base} + (var(--xp, 0) * ${spread}))`,
-    width: typeof width === "number" ? `${width}px` : width,
-    height: typeof height === "number" ? `${height}px` : height,
+    ...(width !== undefined ? { width: typeof width === "number" ? `${width}px` : width } : {}),
+    ...(height !== undefined ? { height: typeof height === "number" ? `${height}px` : height } : {}),
   };
+
 
   return (
     <div
